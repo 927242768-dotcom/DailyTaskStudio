@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DailyTaskStudio_Setup</AssemblyName>
+    <RootNamespace>DailyTaskStudioInstaller</RootNamespace>
+    <Version>1.1.27</Version>
+    <ApplicationIcon>..\DailyTaskStudio\Assets\AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\installer_payload\DailyTaskStudio.exe" LogicalName="DailyTaskStudio.exe" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f8a7c" />
+  <title>每日任务助手</title>
+  <link rel="manifest" href="/mobile/manifest.webmanifest" />
+  <link rel="stylesheet" href="/mobile/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/mobile/assets/icon.png" alt="" />
+        <div>
+          <strong>每日任务助手</strong>
+          <span id="accountLine">游客模式</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="mobileUpdateBtn" class="ghost">更新<span id="mobileUpdateDot" class="dot hidden"></span></button>
+        <button id="installBtn" class="ghost hidden">安装</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="page-today" class="page active">
+        <div class="hero">
+          <div>
+            <h1 id="dateTitle">今天</h1>
+            <p id="dateSub">把任务、计划和专注放在同一个时间轴里。</p>
+          </div>
+          <div class="date-actions">
+            <button id="prevDay" class="ghost">前一天</button>
+            <input id="workDate" type="date" />
+            <button id="nextDay" class="ghost">后一天</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <article><span>任务</span><strong id="taskTotal">0</strong></article>
+          <article><span>完成</span><strong id="taskDone">0</strong></article>
+          <article><span>完成率</span><strong id="taskRate">0%</strong></article>
+          <article><span>番茄</span><strong id="focusTotal">0</strong></article>
+        </div>
+
+        <section class="panel">
+          <h2>任务日记</h2>
+          <div class="row-input">
+            <input id="taskInput" placeholder="输入任务，例如：完成项目方案" />
+            <select id="taskPriority"><option>高</option><option selected>中</option><option>低</option></select>
+            <button id="addTask" class="primary">添加</button>
+          </div>
+          <button id="carryYesterday" class="wide ghost">导入昨日未完成任务</button>
+          <div class="task-columns">
+            <section class="task-column">
+              <div class="subhead"><strong>未完成</strong><span id="todoTaskCount">0 条</span></div>
+              <div id="todoTaskList" class="list"></div>
+            </section>
+            <section class="task-column done">
+              <div class="subhead"><strong>已完成</strong><span id="doneTaskCount">0 条</span></div>
+              <div id="doneTaskList" class="list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>一日计划表</h2>
+          <div class="plan-input">
+            <select id="planStart"></select>
+            <select id="planEnd"></select>
+            <input id="planContent" placeholder="计划内容" />
+            <select id="planStatus"><option>计划</option><option>进行中</option><option>完成</option><option>调整</option></select>
+          </div>
+          <button id="addPlan" class="wide primary">添加计划</button>
+          <div id="planList" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>今日重点</h2>
+          <textarea id="focusGoal" rows="3" placeholder="写下今天最重要的一件事"></textarea>
+          <select id="mood"><option>顺畅</option><option selected>平稳</option><option>有压力</option><option>需要调整</option></select>
+        </section>
+
+      </section>
+
+      <section id="page-memos" class="page">
+        <section class="panel">
+          <h1>备忘录</h1>
+          <p class="status">记录临时想法、重要信息和补充事项；登录同一账号后会和电脑端自动同步。</p>
+          <input id="memoTitle" placeholder="备忘标题" />
+          <textarea id="memoContent" rows="4" placeholder="备忘内容"></textarea>
+          <button id="addMemo" class="wide primary">添加备忘</button>
+        </section>
+        <section class="panel">
+          <h2>全部备忘</h2>
+          <input id="memoSearch" placeholder="搜索备忘录" />
+          <div id="memoList" class="list"></div>
+        </section>
+      </section>
+
+      <section id="page-focus" class="page">
+        <section class="panel timer-panel">
+          <h1>番茄钟</h1>
+          <p class="status">和电脑端一样记录专注、短休息和长休息，完成后会同步到同一账号。</p>
+          <div id="timerText" class="timer">25:00</div>
+          <div class="timer-modes">
+            <button id="focusMode" class="primary">专注 25</button>
+            <button id="shortBreakMode" class="ghost">短休 5</button>
+            <button id="longBreakMode" class="ghost">长休 15</button>
+          </div>
+          <div class="timer-controls">
+            <button id="timerStart" class="primary">开始</button>
+            <button id="timerPause" class="ghost">暂停</button>
+            <button id="timerReset" class="ghost">重置</button>
+          </div>
+          <div id="sessionList" class="list"></div>
+        </section>
+      </section>
+
+      <section id="page-friends" class="page">
+        <div class="page-head">
+          <h1>好友</h1>
+          <span id="friendBadge" class="badge hidden">0</span>
+        </div>
+        <div class="friend-actions">
+          <button id="searchFriendBtn" class="primary">搜索好友</button>
+          <button id="requestsBtn" class="ghost">好友申请</button>
+          <button id="refreshFriends" class="ghost">刷新</button>
+        </div>
+        <div id="friendStatus" class="status">登录后可以使用好友聊天。</div>
+        <div id="friendList" class="target-list"></div>
+
+        <section id="chatPanel" class="chat-panel hidden">
+          <div class="chat-head">
+            <strong id="chatTitle">聊天</strong>
+            <button id="refreshChat" class="ghost small">刷新</button>
+          </div>
+          <div id="messageList" class="messages"></div>
+          <div class="chat-input">
+            <textarea id="messageInput" rows="2" placeholder="输入消息，回车发送"></textarea>
+            <div class="chat-buttons">
+              <button id="sendImage" class="ghost">图片</button>
+              <button id="sendVideo" class="ghost">视频</button>
+              <button id="audioCall" class="ghost">语音</button>
+              <button id="videoCall" class="ghost">视频通话</button>
+              <button id="sendMessage" class="primary">发送</button>
+            </div>
+          </div>
+          <input id="imagePicker" type="file" accept="image/*" hidden />
+          <input id="videoPicker" type="file" accept="video/mp4,video/webm,video/quicktime" hidden />
+        </section>
+      </section>
+
+      <section id="page-tools" class="page">
+        <section class="panel">
+          <h2>账号</h2>
+          <div id="authStatus" class="status">未登录</div>
+          <input id="authName" placeholder="账号" autocomplete="username" />
+          <input id="authPass" type="password" placeholder="密码" autocomplete="current-password" />
+          <div class="split">
+            <button id="loginBtn" class="primary">登录</button>
+            <button id="registerBtn" class="ghost">注册</button>
+            <button id="guestBtn" class="ghost">游客</button>
+          </div>
+          <button id="logoutBtn" class="wide danger hidden">退出登录</button>
+        </section>
+
+        <section class="panel">
+          <h2>个人信息</h2>
+          <input id="nickname" placeholder="昵称" />
+          <input id="avatarPicker" type="file" accept="image/*" />
+          <button id="saveProfile" class="wide primary">保存个人信息</button>
+        </section>
+
+        <section class="panel">
+          <h2>同步</h2>
+          <div id="syncStatus" class="status">自动保存到本机，登录后自动同步。</div>
+          <div class="split">
+            <button id="mergeSync" class="primary">合并同步</button>
+            <button id="uploadSync" class="ghost">上传本机</button>
+            <button id="downloadSync" class="ghost">下载云端</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>软件更新</h2>
+          <div id="updateStatus" class="status">点击检查 Android APK 更新。</div>
+          <button id="checkUpdateBtn" class="wide primary">检查更新</button>
+        </section>
+
+        <section class="panel">
+          <h2>历史回顾</h2>
+          <input id="historySearch" placeholder="搜索历史记录" />
+          <div id="historyList" class="list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>今日摘要</h2>
+          <textarea id="summaryBox" rows="7"></textarea>
+          <button id="makeSummary" class="wide ghost">生成摘要</button>
+        </section>
+      </section>
+
+      <section id="page-douyin" class="page">
+        <section class="panel web-launcher">
+          <h1>抖音放松</h1>
+          <p class="status">第一次使用请登录抖音；手机端会把登录状态保存在本机 WebView，更新后继续保留。</p>
+          <button data-open-url="https://www.douyin.com/" class="wide primary">打开抖音</button>
+        </section>
+      </section>
+
+      <section id="page-bilibili" class="page">
+        <section class="panel web-launcher">
+          <h1>网课学习 · B站</h1>
+          <p class="status">第一次使用请登录 B 站；可以搜索课程、收藏视频，登录状态会在本机保留。</p>
+          <button data-open-url="https://www.bilibili.com/" class="wide primary">打开B站</button>
+        </section>
+      </section>
+
+      <section id="page-ai" class="page">
+        <section class="panel web-launcher">
+          <h1>AI</h1>
+          <p class="status">接入 Gemini、GPT、Qwen、豆包和 DeepSeek。各网站第一次使用需要自行登录，登录状态会保存在手机本机。</p>
+          <div class="ai-grid">
+            <button data-open-url="https://gemini.google.com/" class="primary">Gemini</button>
+            <button data-open-url="https://chatgpt.com/" class="primary">GPT</button>
+            <button data-open-url="https://chat.qwen.ai/" class="primary">Qwen</button>
+            <button data-open-url="https://www.doubao.com/chat/" class="primary">豆包</button>
+            <button data-open-url="https://chat.deepseek.com/" class="primary">DeepSeek</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-page="today" class="active">任务</button>
+      <button data-page="memos">备忘</button>
+      <button data-page="focus">番茄</button>
+      <button data-page="friends">好友<span id="navFriendDot" class="dot hidden"></span></button>
+      <button data-page="douyin">抖音</button>
+      <button data-page="bilibili">网课</button>
+      <button data-page="ai">AI</button>
+      <button data-page="tools">工具</button>
+    </nav>
+  </div>
+
+  <div id="dialog" class="dialog hidden">
+    <div class="dialog-card">
+      <button id="dialogClose" class="close">×</button>
+      <h2 id="dialogTitle">窗口</h2>
+      <div id="dialogBody"></div>
+    </div>
+  </div>
+
+  <script src="/mobile/app.js"></script>
+</body>
+</html>

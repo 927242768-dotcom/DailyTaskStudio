@@ -1,0 +1,24 @@
+{
+  "name": "每日任务助手",
+  "short_name": "任务助手",
+  "description": "记录每日任务、计划、番茄钟、好友聊天与跨设备同步。",
+  "start_url": "/mobile/index.html",
+  "scope": "/mobile/",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#2f8a7c",
+  "icons": [
+    {
+      "src": "/mobile/assets/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/mobile/assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>每日任务助手同步服务器</AssemblyName>
+    <RootNamespace>DailyTaskStudioServer</RootNamespace>
+    <Version>1.1.27</Version>
+    <Authors>Codex</Authors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\DailyTaskStudio\Models.cs" Link="Models.cs" />
+  </ItemGroup>
+
+</Project>

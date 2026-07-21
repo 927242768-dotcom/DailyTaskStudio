@@ -1,0 +1,81 @@
+<Window x:Class="DailyTaskStudio.StartupAuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="账号登录" Height="430" Width="470"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F7F6"
+        FontFamily="Microsoft YaHei UI" FontSize="14">
+    <Window.Resources>
+        <SolidColorBrush x:Key="InkBrush" Color="#21312F" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#6B7976" />
+        <Style TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="#D8E4E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="BorderBrush" Value="#D8E4E0" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Padding" Value="10,8" />
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#2F8A7C" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="14,9" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Foreground" Value="#2C403C" />
+            <Setter Property="Background" Value="#E8F1EE" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="每日任务助手" FontSize="28" FontWeight="Bold" Foreground="{StaticResource InkBrush}" />
+        <TextBlock Grid.Row="1" Text="登录后可跨设备同步；也可以先用游客模式。" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,20" TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="服务器地址" Foreground="{StaticResource MutedBrush}" />
+            <TextBox x:Name="ServerUrlBox" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="账号" Foreground="{StaticResource MutedBrush}" />
+                <TextBox x:Name="UserNameBox" Margin="0,6,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="密码" Foreground="{StaticResource MutedBrush}" />
+                <PasswordBox x:Name="PasswordBox" Margin="0,6,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="StatusText" Grid.Row="4" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" MinHeight="38" />
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="GuestButton" Content="游客使用" Width="96" Style="{StaticResource QuietButton}" Click="GuestButton_Click" />
+            <Button x:Name="RegisterButton" Content="注册" Width="86" Style="{StaticResource QuietButton}" Margin="10,0,0,0" Click="RegisterButton_Click" />
+            <Button x:Name="LoginButton" Content="登录" Width="86" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Click="LoginButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
